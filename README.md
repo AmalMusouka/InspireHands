@@ -2,7 +2,9 @@
 
 An installable downstream Isaac Lab task package with a standard uv `src` layout.
 
-No tasks are registered yet. Add task packages under `src/InspireHandsManipulation/tasks` and register them with Gymnasium.
+The package registers `Inspire-Relocate-v0`, a floating Inspire Hand cube-relocation task modelled after the
+Farama Adroit Hand Relocate environment. The task supports both the Isaac Sim PhysX and Newton (MuJoCo Warp)
+physics backends.
 
 
 ## Installation
@@ -38,10 +40,32 @@ environment.
 
 ## Run the tasks
 
-After registering a task, list it with:
+List the registered task and its physics presets with:
 
 ```bash
 uv run isaaclab list_envs --show_presets
+```
+
+Run the task with the Newton (MuJoCo Warp) backend:
+
+```bash
+uv run isaaclab random_agent --task Inspire-Relocate-v0 physics=newton_mjwarp
+```
+
+Run the same task with Isaac Sim PhysX:
+
+```bash
+uv run --extra isaacsim isaaclab random_agent --task Inspire-Relocate-v0 physics=isaacsim_physx
+```
+
+The environment defaults to the Newton backend. The Newton preset pins the `euler` integrator because the
+hand's low-inertia joints diverge with `implicitfast`.
+
+To watch the scripted hand reach across the desk towards the cube (grasping is not part of this demo yet):
+
+```bash
+uv run python scripts/run_env.py --viz kit --physics newton_mjwarp
+uv run --extra isaacsim python scripts/run_env.py --viz kit --physics isaacsim_physx
 ```
 
 ## Project structure

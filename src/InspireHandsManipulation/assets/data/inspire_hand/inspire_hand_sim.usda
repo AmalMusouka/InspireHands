@@ -1,0 +1,49 @@
+#usda 1.0
+(
+    defaultPrim = "inspire_hand"
+    doc = """Isaac Lab simulation variant of the Inspire Hand.
+
+    This layer does not modify the original hand asset. It only disables Newton's
+    USD-level mimic constraints on the passively coupled follower joints so that
+    the environment can command them directly (see relocate_mdp.HandActionTerm).
+    PhysX ignores the newton:* attributes, so this file is valid for both backends.
+    """
+)
+
+def Xform "inspire_hand" (
+    prepend references = @inspire_hand.usda@
+)
+{
+    over "Physics"
+    {
+        over "right_thumb_3_joint"
+        {
+            bool newton:mimicEnabled = false
+        }
+
+        over "right_thumb_4_joint"
+        {
+            bool newton:mimicEnabled = false
+        }
+
+        over "right_index_2_joint"
+        {
+            bool newton:mimicEnabled = false
+        }
+
+        over "right_middle_2_joint"
+        {
+            bool newton:mimicEnabled = false
+        }
+
+        over "right_ring_2_joint"
+        {
+            bool newton:mimicEnabled = false
+        }
+
+        over "right_little_2_joint"
+        {
+            bool newton:mimicEnabled = false
+        }
+    }
+}

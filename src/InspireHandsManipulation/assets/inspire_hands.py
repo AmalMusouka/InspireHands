@@ -2,6 +2,10 @@ import isaaclab.sim as sim_utils
 from isaaclab.actuators import ImplicitActuatorCfg
 from isaaclab.assets import ArticulationCfg
 
+from InspireHandsManipulation.assets import INSPIREHANDSMANIPULATION_ASSETS_DIR
+
+INSPIRE_HAND_USD_PATH = INSPIREHANDSMANIPULATION_ASSETS_DIR / "inspire_hand" / "inspire_hand_sim.usda"
+
 DRIVEN = [
     "right_thumb_1_joint",
     "right_thumb_2_joint",
@@ -22,16 +26,18 @@ FOLLOWERS = [
 
 INSPIRE_HAND_CFG = ArticulationCfg(
     spawn=sim_utils.UsdFileCfg(
-        usd_path="/home/amalmusouka/inspire_assets/module_5_end/inspire_hand/inspire_hand.usda",
+        usd_path=str(INSPIRE_HAND_USD_PATH),
         rigid_props=sim_utils.RigidBodyPropertiesCfg(disable_gravity=True),
         articulation_props=sim_utils.ArticulationRootPropertiesCfg(fix_root_link=False),
     ),
-    init_state=ArticulationCfg.InitialStateCfg(pos=(0.9, 0.0, 1.3), rot=(0.0, 1.0, 0.0, 0.0)),
+    # Start floating across the desk, palm down, fingers pointing towards the
+    # cube, well above the table surface (human-ish hand height, ~0.98 m).
+    init_state=ArticulationCfg.InitialStateCfg(pos=(0.9, -0.50, 0.98), rot=(-0.5, 0.5, 0.5, 0.5)),
     actuators={
         "driven": ImplicitActuatorCfg(
             joint_names_expr=DRIVEN,
-            stiffness=None,
-            damping=None,
+            stiffness=80.0,
+            damping=8.0,
             armature=0.01,
         ),
         "followers": ImplicitActuatorCfg(

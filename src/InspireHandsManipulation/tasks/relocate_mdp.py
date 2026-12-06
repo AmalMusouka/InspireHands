@@ -2,7 +2,7 @@ import torch
 
 from isaaclab.managers import ActionTerm, ActionTermCfg
 from isaaclab.utils import configclass
-from isaaclab.utils.math import quat_from_euler_xyz, quat_mul
+from isaaclab.utils.math import axis_angle_from_quat, quat_conjugate, quat_from_euler_xyz, quat_mul
 
 DRIVERS = [
     "right_thumb_1_joint",
@@ -42,7 +42,10 @@ class HandActionTerm(ActionTerm):
         self._eul_t = torch.zeros(self.num_envs, 3, device=self.device)
         self._raw = torch.zeros(self.num_envs, 12, device=self.device)
         self._proc = torch.zeros(self.num_envs, 12, device=self.device)
-        self._zero_vel = torch.zeros(self.num_envs, 6, device=self.device)
+        # Root link (base) of the hand, driven as a floating body by a Cartesian
+        # impedance controller instead of being teleported each step.
+        self._root_body = 0
+        self._body_ids = torch.tensor([self._root_body], device=self.device, dtype=torch.long)
 
     @property
     def action_dim(self):
@@ -68,12 +71,35 @@ class HandActionTerm(ActionTerm):
 
     def apply_actions(self):
         a = self._proc
-        quat = quat_mul(
-            quat_from_euler_xyz(self._eul_t[:, 0], self._eul_t[:, 1], self._eul_t[:, 2]), self._quat0
+        quat = quat_mul(quat_from_euler_xyz(self._eul_t[:, 0], self._eul_t[:, 1], self._eul_t[:, 2]), self._quat0)
+
+        # --- Floating-base Cartesian impedance controller -------------------
+        # Instead of writing the root pose directly (which teleports the hand),
+        # apply a spring-damper wrench at the root. The hand therefore accelerates
+        # and settles like a wrist held by an arm, and contacts are physical.
+        pose = self._hand.data.root_pose_w.torch
+        cur_pos = pose[:, :3]
+        cur_quat = pose[:, 3:7]
+        cur_vel = self._hand.data.root_vel_w.torch
+        cur_lin_vel = cur_vel[:, :3]
+        cur_ang_vel = cur_vel[:, 3:6]
+
+        pos_target = self._pos_t + self._env.scene.env_origins
+        force = self.cfg.kp_pos * (pos_target - cur_pos) - self.cfg.kd_pos * cur_lin_vel
+        force = torch.clamp(force, -self.cfg.max_force, self.cfg.max_force)
+
+        quat_err = quat_mul(quat, quat_conjugate(cur_quat))
+        rot_err = axis_angle_from_quat(quat_err)
+        torque = self.cfg.kp_rot * rot_err - self.cfg.kd_rot * cur_ang_vel
+        torque = torch.clamp(torque, -self.cfg.max_torque, self.cfg.max_torque)
+
+        self._hand.instantaneous_wrench_composer.set_forces_and_torques_index(
+            forces=force.unsqueeze(1),
+            torques=torque.unsqueeze(1),
+            body_ids=self._body_ids,
+            is_global=True,
         )
-        pose = torch.cat([self._pos_t + self._env.scene.env_origins, quat], dim=1)
-        self._hand.write_root_pose_to_sim_index(root_pose=pose)
-        self._hand.write_root_velocity_to_sim_index(root_velocity=self._zero_vel)
+
         q = torch.zeros(self.num_envs, self._n_joints, device=self.device)
         q[:, self._drv] = self._lo + 0.5 * (a[:, 6:12] + 1.0) * (self._hi - self._lo)
         for child, parent, c0, c1 in self._fol:
@@ -98,8 +124,17 @@ class HandActionCfg(ActionTermCfg):
     asset_name: str = "hand"
     pos_step: float = 0.02
     rot_step: float = 0.1
-    pos_limit: float = 0.6
+    pos_limit: float = 0.9
     rot_limit: float = 1.0
+    # Cartesian impedance gains for the floating wrist (world frame).
+    # Tuned to the hand's small root inertia (~2e-4 kg m^2) so the explicit
+    # integration at 120 Hz stays stable and the motion is smooth.
+    kp_pos: float = 200.0
+    kd_pos: float = 20.0
+    kp_rot: float = 0.2
+    kd_rot: float = 0.02
+    max_force: float = 25.0
+    max_torque: float = 0.5
 
 
 def hand_pos_local(env, hand_name="hand"):
@@ -114,6 +149,12 @@ def cube_to_hand_distance(env, hand_name="hand", cube_name="cube"):
     return torch.norm(cube_pos_rel_hand(env, hand_name, cube_name), dim=1)
 
 
+def cube_to_hand_distance_exp(env, sigma=0.1, hand_name="hand", cube_name="cube"):
+    """Smooth reach shaping: 1 when the cube is at the hand, 0 when far away."""
+    distance = cube_to_hand_distance(env, hand_name, cube_name)
+    return torch.exp(-distance / sigma)
+
+
 def cube_height(env, rest_z, cap, cube_name="cube"):
     z = env.scene[cube_name].data.root_pos_w.torch[:, 2] - env.scene.env_origins[:, 2]
     return torch.clamp(z - rest_z, 0.0, cap)
@@ -121,3 +162,39 @@ def cube_height(env, rest_z, cap, cube_name="cube"):
 
 def cube_lifted(env, rest_z, threshold, cube_name="cube"):
     return (cube_height(env, rest_z, 1.0, cube_name) > threshold).float()
+
+
+def hand_fingertips_to_cube_distance(env, hand_name="hand", cube_name="cube"):
+    """Distance from the closest fingertip (index/thumb/middle) to the cube."""
+    hand = env.scene[hand_name]
+    cube = env.scene[cube_name]
+    fingertip_names = ("right_index_tip", "right_thumb_tip", "right_middle_tip")
+    body_names = list(hand.body_names)
+    fingertip_ids = [body_names.index(n) for n in fingertip_names]
+    positions = hand.data.body_pos_w
+    cube_pos = cube.data.root_pos_w
+    per_env = []
+    for e in range(int(positions.shape[0])):
+        dists = [torch.norm(positions[e, i] - cube_pos[e], dim=-1) for i in fingertip_ids]
+        per_env.append(torch.stack(dists).min(dim=0).values)
+    return torch.stack(per_env)
+
+
+def grasp_reward(env, hand_name="hand", cube_name="cube", sigma=0.03):
+    """Reward reaching the point where the fingers wrap the grasped object."""
+    distance = hand_fingertips_to_cube_distance(env, hand_name, cube_name)
+    return torch.exp(-distance / sigma)
+
+
+def grasp_and_lift_reward(
+    env,
+    hand_name="hand",
+    cube_name="cube",
+    rest_z=0.7785,
+    threshold=0.04,
+    sigma=0.03,
+):
+    """Reward the full task: fingers wrapping the object *and* the object lifted."""
+    grasp = grasp_reward(env, hand_name, cube_name, sigma)
+    lifted = cube_lifted(env, rest_z, threshold, cube_name)
+    return grasp * lifted

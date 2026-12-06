@@ -1,0 +1,1227 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.1.3"
+    }
+    defaultPrim = "inspire_hand"
+    doc = """Generated from Composed Stage of root layer /tmp/tmps57dfvkj/inspire_hand.usdc
+
+
+Generated from Composed Stage of root layer /tmp/urdf_import_inspire_hand_ska1k3le/usdex_inspire_hand/inspire_hand.usdc
+
+
+Generated from Composed Stage of root layer /tmp/urdf_import_inspire_hand_ska1k3le/temp_inspire_hand/inspire_hand.usd
+
+
+Generated from Composed Stage of root layer /home/stevfeng/Desktop/Siggraph26_dex_hand/module_1_start/inspire_urdf/urdf/inspire_hand/payloads/base.usd
+"""
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+over "inspire_hand"
+{
+    over "Geometry"
+    {
+        over "r_base_link" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsArticulationRootAPI", "NewtonArticulationRootAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+        )
+        {
+            bool newton:selfCollisionEnabled = 1
+            point3f physics:centerOfMass = (-0.00026860446, -0.0015639158, 0.06766505)
+            float3 physics:diagonalInertia = (0.00018475551, 0.00020837574, 0.000322881)
+            prepend rel physics:filteredPairs = [
+                </inspire_hand/Geometry/r_base_link/right_index_1/right_index_rubber_1>,
+                </inspire_hand/Geometry/r_base_link/right_little_1/right_little_rubber_1>,
+                </inspire_hand/Geometry/r_base_link/right_middle_1/right_middle_rubber_1>,
+                </inspire_hand/Geometry/r_base_link/right_ring_1/right_ring_rubber_1>,
+                </inspire_hand/Geometry/r_base_link/right_thumb_1/right_thumb_2>,
+                </inspire_hand/Geometry/r_base_link/right_thumb_1/right_thumb_2/right_thumb_rubber_1>,
+            ]
+            float physics:mass = 0.44281137
+            quatf physics:principalAxes = (0.71192074, -0.022024533, 0.7017755, 0.013960639)
+
+            over "right_thumb_1" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (0.00067536125, 0.004335544, -0.0050877957)
+                float3 physics:diagonalInertia = (1.2420286e-7, 1.7068048e-7, 2.1342579e-7)
+                prepend rel physics:filteredPairs = </inspire_hand/Geometry/r_base_link/right_thumb_1/right_thumb_2/right_thumb_rubber_1>
+                float physics:mass = 0.0048541455
+                quatf physics:principalAxes = (-0.566087, 0.6302723, 0.3094333, 0.43191814)
+
+                over "right_thumb_2" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (-0.02170206, 0.014007336, 0.008023856)
+                    float3 physics:diagonalInertia = (0.0000027523172, 0.000007269189, 0.000009413843)
+                    prepend rel physics:filteredPairs = </inspire_hand/Geometry/r_base_link/right_thumb_1/right_thumb_2/right_thumb_3/right_thumb_rubber_2>
+                    float physics:mass = 0.03146403
+                    quatf physics:principalAxes = (0.93373495, -0.00036750478, 0.00021923805, 0.3579648)
+
+                    over "right_thumb_3" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+                    )
+                    {
+                        point3f physics:centerOfMass = (-0.009163888, -0.00021369001, 0.007500288)
+                        float3 physics:diagonalInertia = (4.3848218e-7, 8.2842905e-7, 8.4196495e-7)
+                        prepend rel physics:filteredPairs = [
+                            </inspire_hand/Geometry/r_base_link/right_thumb_1/right_thumb_2/right_thumb_3/right_thumb_4/right_thumb_rubber_3/right_thumb_pad>,
+                            </inspire_hand/Geometry/r_base_link/right_thumb_1/right_thumb_2/right_thumb_rubber_1>,
+                            </inspire_hand/Geometry/r_base_link/right_thumb_1/right_thumb_2/right_thumb_3/right_thumb_4/right_thumb_rubber_3>,
+                        ]
+                        float physics:mass = 0.0063773748
+                        quatf physics:principalAxes = (-0.000059959275, 0.4698576, 0.8827422, 0.00008817248)
+
+                        over "right_thumb_4" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+                        )
+                        {
+                            point3f physics:centerOfMass = (-0.00556382, 0.0032178648, 0.0059876214)
+                            float3 physics:diagonalInertia = (3.1249655e-8, 1.2536331e-7, 1.3086635e-7)
+                            prepend rel physics:filteredPairs = [
+                                </inspire_hand/Geometry/r_base_link/right_thumb_1/right_thumb_2/right_thumb_3/right_thumb_4/right_thumb_rubber_3/right_thumb_pad>,
+                                </inspire_hand/Geometry/r_base_link/right_thumb_1/right_thumb_2/right_thumb_3/right_thumb_rubber_2>,
+                                </inspire_hand/Geometry/r_base_link/right_thumb_1/right_thumb_2/right_thumb_3/right_thumb_4/right_thumb_rubber_3/right_thumb_tip>,
+                            ]
+                            float physics:mass = 0.002500446
+                            quatf physics:principalAxes = (0.92383516, -0.010261882, 0.002768098, 0.3826429)
+
+                            over "right_thumb_rubber_3" (
+                                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+                            )
+                            {
+                                point3f physics:centerOfMass = (0.00013367775, 0.0024978954, -0.007378073)
+                                float3 physics:diagonalInertia = (6.605753e-8, 1.17389504e-7, 1.1814554e-7)
+                                prepend rel physics:filteredPairs = </inspire_hand/Geometry/r_base_link/right_thumb_1/right_thumb_2/right_thumb_3/right_thumb_rubber_2>
+                                float physics:mass = 0.002324283
+                                quatf physics:principalAxes = (0.050109513, 0.7044129, 0.70623475, 0.050239112)
+
+                                over "right_thumb_pad" (
+                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+                                )
+                                {
+                                    point3f physics:centerOfMass = (-3.178636e-8, -0.0015283646, -0.0014060655)
+                                    float3 physics:diagonalInertia = (2.4760058e-10, 3.8838008e-10, 5.081554e-10)
+                                    prepend rel physics:filteredPairs = </inspire_hand/Geometry/r_base_link/right_thumb_1/right_thumb_2/right_thumb_3/right_thumb_4/right_thumb_rubber_3/right_thumb_tip>
+                                    float physics:mass = 0.0001389691
+                                    quatf physics:principalAxes = (1, 0, 0, 0)
+                                }
+
+                                over "right_thumb_tip" (
+                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                                )
+                                {
+                                    point3f physics:centerOfMass = (-0.00002475059, 0.001446362, -0.0018032574)
+                                    float3 physics:diagonalInertia = (3.4790268e-10, 5.0328053e-10, 6.080934e-10)
+                                    float physics:mass = 0.00017110036
+                                    quatf physics:principalAxes = (1, 0, 0, 0)
+                                }
+                            }
+                        }
+
+                        over "right_thumb_rubber_2" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                        )
+                        {
+                            point3f physics:centerOfMass = (0.0001571409, 0.0028855659, -0.009054062)
+                            float3 physics:diagonalInertia = (3.0953636e-8, 4.209157e-8, 5.5384987e-8)
+                            float physics:mass = 0.0007122935
+                            quatf physics:principalAxes = (0.58253103, 0.39061248, 0.4004819, 0.58965564)
+                        }
+                    }
+
+                    over "right_thumb_rubber_1" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    )
+                    {
+                        point3f physics:centerOfMass = (0.00005251238, -0.0026515818, -0.0052415654)
+                        float3 physics:diagonalInertia = (8.676248e-8, 1.8877097e-7, 2.2675127e-7)
+                        float physics:mass = 0.0014907134
+                        quatf physics:principalAxes = (0.005655412, 0.70688915, 0.70717955, 0.013145391)
+                    }
+                }
+            }
+
+            over "right_index_1" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (0.0004615095, 0.011651217, 0.005900052)
+                float3 physics:diagonalInertia = (4.2106106e-7, 0.000001414927, 0.0000014695869)
+                prepend rel physics:filteredPairs = [
+                    </inspire_hand/Geometry/r_base_link/right_index_1/right_index_2/right_index_rubber_2>,
+                    </inspire_hand/Geometry/r_base_link/right_middle_1>,
+                    </inspire_hand/Geometry/r_base_link/right_middle_1/right_middle_2>,
+                    </inspire_hand/Geometry/r_base_link/right_middle_1/right_middle_rubber_1>,
+                ]
+                float physics:mass = 0.008812271
+                quatf physics:principalAxes = (0.0000063595235, 0.74579895, 0.6661711, -5.5651793e-7)
+
+                over "right_index_rubber_1" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (4.1280595e-7, -0.0002775566, -0.00810726)
+                    float3 physics:diagonalInertia = (5.829811e-8, 8.74166e-8, 9.527056e-8)
+                    prepend rel physics:filteredPairs = [
+                        </inspire_hand/Geometry/r_base_link/right_middle_1>,
+                        </inspire_hand/Geometry/r_base_link/right_middle_1/right_middle_2>,
+                        </inspire_hand/Geometry/r_base_link/right_middle_1/right_middle_rubber_1>,
+                    ]
+                    float physics:mass = 0.0010075114
+                    quatf physics:principalAxes = (-0.38219535, 0.5949144, 0.3820351, 0.59502333)
+                }
+
+                over "right_index_2" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (0.0008464265, 0.0159697, 0.00510099)
+                    float3 physics:diagonalInertia = (1.5085519e-7, 9.156362e-7, 9.313508e-7)
+                    prepend rel physics:filteredPairs = [
+                        </inspire_hand/Geometry/r_base_link/right_index_1/right_index_2/right_index_rubber_2/right_index_pad>,
+                        </inspire_hand/Geometry/r_base_link/right_index_1/right_index_rubber_1>,
+                        </inspire_hand/Geometry/r_base_link/right_index_1/right_index_2/right_index_rubber_2/right_index_tip>,
+                        </inspire_hand/Geometry/r_base_link/right_middle_1>,
+                        </inspire_hand/Geometry/r_base_link/right_middle_1/right_middle_2>,
+                        </inspire_hand/Geometry/r_base_link/right_middle_1/right_middle_rubber_1>,
+                        </inspire_hand/Geometry/r_base_link/right_middle_1/right_middle_2/right_middle_rubber_2>,
+                    ]
+                    float physics:mass = 0.009252298
+                    quatf physics:principalAxes = (-0.000040731007, 0.8319906, 0.5547897, 0.00008862546)
+
+                    over "right_index_rubber_2" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+                    )
+                    {
+                        point3f physics:centerOfMass = (-0.0000035835628, 0.015853807, -0.00068308087)
+                        float3 physics:diagonalInertia = (2.1079783e-8, 1.35901e-7, 1.396253e-7)
+                        prepend rel physics:filteredPairs = [
+                            </inspire_hand/Geometry/r_base_link/right_middle_1>,
+                            </inspire_hand/Geometry/r_base_link/right_middle_1/right_middle_2>,
+                            </inspire_hand/Geometry/r_base_link/right_middle_1/right_middle_2/right_middle_rubber_2>,
+                        ]
+                        float physics:mass = 0.0011900333
+                        quatf physics:principalAxes = (0.05002456, 0.705583, 0.70533997, 0.046322387)
+
+                        over "right_index_pad" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+                        )
+                        {
+                            point3f physics:centerOfMass = (-0.000004726757, -0.0010735872, -0.0008673229)
+                            float3 physics:diagonalInertia = (5.5577182e-11, 6.9423425e-11, 1.11739215e-10)
+                            prepend rel physics:filteredPairs = </inspire_hand/Geometry/r_base_link/right_index_1/right_index_2/right_index_rubber_2/right_index_tip>
+                            float physics:mass = 0.000049158065
+                            quatf physics:principalAxes = (1, 0, 0, 0)
+                        }
+
+                        over "right_index_tip" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                        )
+                        {
+                            point3f physics:centerOfMass = (-0.0008566654, 1.7238602e-8, -0.001021838)
+                            float3 physics:diagonalInertia = (4.3428854e-11, 7.058962e-11, 9.6679935e-11)
+                            float physics:mass = 0.00004858115
+                            quatf physics:principalAxes = (1, 0, 0, 0)
+                        }
+                    }
+                }
+            }
+
+            over "right_middle_1" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (0.0004615369, 0.011651613, 0.005899952)
+                float3 physics:diagonalInertia = (4.2105341e-7, 0.0000014148809, 0.0000014695391)
+                prepend rel physics:filteredPairs = [
+                    </inspire_hand/Geometry/r_base_link/right_middle_1/right_middle_2/right_middle_rubber_2>,
+                    </inspire_hand/Geometry/r_base_link/right_ring_1>,
+                    </inspire_hand/Geometry/r_base_link/right_ring_1/right_ring_2>,
+                    </inspire_hand/Geometry/r_base_link/right_ring_1/right_ring_rubber_1>,
+                ]
+                float physics:mass = 0.008812009
+                quatf physics:principalAxes = (0.000024183862, 0.7457997, 0.66617024, -0.000008525503)
+
+                over "right_middle_rubber_1" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (5.0335103e-7, -0.0002771516, -0.008106726)
+                    float3 physics:diagonalInertia = (5.8296184e-8, 8.740856e-8, 9.526041e-8)
+                    prepend rel physics:filteredPairs = [
+                        </inspire_hand/Geometry/r_base_link/right_ring_1>,
+                        </inspire_hand/Geometry/r_base_link/right_ring_1/right_ring_2>,
+                        </inspire_hand/Geometry/r_base_link/right_ring_1/right_ring_rubber_1>,
+                    ]
+                    float physics:mass = 0.0010074532
+                    quatf physics:principalAxes = (-0.38224226, 0.5948755, 0.38206914, 0.5950102)
+                }
+
+                over "right_middle_2" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (0.0014102435, 0.017229268, 0.0051010014)
+                    float3 physics:diagonalInertia = (1.6409354e-7, 0.000001155222, 0.0000011727475)
+                    prepend rel physics:filteredPairs = [
+                        </inspire_hand/Geometry/r_base_link/right_middle_1/right_middle_2/right_middle_rubber_2/right_middle_pad>,
+                        </inspire_hand/Geometry/r_base_link/right_middle_1/right_middle_rubber_1>,
+                        </inspire_hand/Geometry/r_base_link/right_middle_1/right_middle_2/right_middle_rubber_2/right_middle_tip>,
+                        </inspire_hand/Geometry/r_base_link/right_ring_1>,
+                        </inspire_hand/Geometry/r_base_link/right_ring_1/right_ring_2>,
+                        </inspire_hand/Geometry/r_base_link/right_ring_1/right_ring_rubber_1>,
+                        </inspire_hand/Geometry/r_base_link/right_ring_1/right_ring_2/right_ring_rubber_2>,
+                    ]
+                    float physics:mass = 0.010050019
+                    quatf physics:principalAxes = (-0.000046293735, 0.8326819, 0.5537516, 0.00008947818)
+
+                    over "right_middle_rubber_2" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+                    )
+                    {
+                        point3f physics:centerOfMass = (-0.000007786608, 0.017969595, -0.00080422394)
+                        float3 physics:diagonalInertia = (2.318422e-8, 1.7686045e-7, 1.8086638e-7)
+                        prepend rel physics:filteredPairs = [
+                            </inspire_hand/Geometry/r_base_link/right_ring_1/right_ring_2>,
+                            </inspire_hand/Geometry/r_base_link/right_ring_1/right_ring_2/right_ring_rubber_2>,
+                        ]
+                        float physics:mass = 0.0013048812
+                        quatf physics:principalAxes = (0.0444313, 0.7060998, 0.7057163, 0.037594754)
+
+                        over "right_middle_pad" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+                        )
+                        {
+                            point3f physics:centerOfMass = (-0.000009145652, -0.00084064645, -0.00094948395)
+                            float3 physics:diagonalInertia = (4.943443e-11, 7.4437984e-11, 1.0553384e-10)
+                            prepend rel physics:filteredPairs = </inspire_hand/Geometry/r_base_link/right_middle_1/right_middle_2/right_middle_rubber_2/right_middle_tip>
+                            float physics:mass = 0.000050797244
+                            quatf physics:principalAxes = (1, 0, 0, 0)
+                        }
+
+                        over "right_middle_tip" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                        )
+                        {
+                            point3f physics:centerOfMass = (-0.0007042831, 1.6783924e-8, -0.0010250747)
+                            float3 physics:diagonalInertia = (4.4042575e-11, 7.1637474e-11, 9.678264e-11)
+                            float physics:mass = 0.000049100596
+                            quatf physics:principalAxes = (1, 0, 0, 0)
+                        }
+                    }
+                }
+            }
+
+            over "right_ring_1" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (0.0004615298, 0.011651628, 0.005899971)
+                float3 physics:diagonalInertia = (4.2105262e-7, 0.0000014148796, 0.0000014695385)
+                prepend rel physics:filteredPairs = </inspire_hand/Geometry/r_base_link/right_ring_1/right_ring_2/right_ring_rubber_2>
+                float physics:mass = 0.008811991
+                quatf physics:principalAxes = (0.000017564187, 0.74579954, 0.6661704, -0.0000037254233)
+
+                over "right_ring_rubber_1" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (5.215598e-7, -0.00027711873, -0.008106587)
+                    float3 physics:diagonalInertia = (5.8296123e-8, 8.740734e-8, 9.5259075e-8)
+                    float physics:mass = 0.0010074469
+                    quatf physics:principalAxes = (-0.38224027, 0.5948731, 0.38208583, 0.59500325)
+                }
+
+                over "right_ring_2" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (0.000846434, 0.015969735, 0.0051009785)
+                    float3 physics:diagonalInertia = (1.50855e-7, 9.156356e-7, 9.3134923e-7)
+                    prepend rel physics:filteredPairs = [
+                        </inspire_hand/Geometry/r_base_link/right_ring_1/right_ring_2/right_ring_rubber_2/right_ring_pad>,
+                        </inspire_hand/Geometry/r_base_link/right_ring_1/right_ring_rubber_1>,
+                        </inspire_hand/Geometry/r_base_link/right_ring_1/right_ring_2/right_ring_rubber_2/right_ring_tip>,
+                    ]
+                    float physics:mass = 0.0092522865
+                    quatf physics:principalAxes = (-0.000059639744, 0.8319908, 0.5547894, 0.00010111262)
+
+                    over "right_ring_rubber_2" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    )
+                    {
+                        point3f physics:centerOfMass = (0.000003861394, 0.015853766, -0.00068306975)
+                        float3 physics:diagonalInertia = (2.1079947e-8, 1.3590234e-7, 1.3962674e-7)
+                        float physics:mass = 0.0011900503
+                        quatf physics:principalAxes = (0.046140704, 0.705318, 0.70560396, 0.050206285)
+
+                        over "right_ring_pad" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+                        )
+                        {
+                            point3f physics:centerOfMass = (0.000004936719, -0.0010735873, -0.00086732174)
+                            float3 physics:diagonalInertia = (5.557718e-11, 6.942343e-11, 1.11739215e-10)
+                            prepend rel physics:filteredPairs = </inspire_hand/Geometry/r_base_link/right_ring_1/right_ring_2/right_ring_rubber_2/right_ring_tip>
+                            float physics:mass = 0.00004915806
+                            quatf physics:principalAxes = (1, 0, 0, 0)
+                        }
+
+                        over "right_ring_tip" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                        )
+                        {
+                            point3f physics:centerOfMass = (-0.0008566649, 1.8455886e-8, -0.001021837)
+                            float3 physics:diagonalInertia = (4.342891e-11, 7.058963e-11, 9.6679956e-11)
+                            float physics:mass = 0.00004858118
+                            quatf physics:principalAxes = (1, 0, 0, 0)
+                        }
+                    }
+                }
+            }
+
+            over "right_little_1" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (0.00046153588, 0.011651631, 0.0058999746)
+                float3 physics:diagonalInertia = (4.2105307e-7, 0.0000014148798, 0.0000014695391)
+                prepend rel physics:filteredPairs = [
+                    </inspire_hand/Geometry/r_base_link/right_little_1/right_little_2/right_little_rubber_2>,
+                    </inspire_hand/Geometry/r_base_link/right_ring_1>,
+                    </inspire_hand/Geometry/r_base_link/right_ring_1/right_ring_2>,
+                    </inspire_hand/Geometry/r_base_link/right_ring_1/right_ring_rubber_1>,
+                ]
+                float physics:mass = 0.008811997
+                quatf physics:principalAxes = (0.000015436095, 0.7457995, 0.6661705, -0.0000020519487)
+
+                over "right_little_rubber_1" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (5.201798e-7, -0.0002771247, -0.008106602)
+                    float3 physics:diagonalInertia = (5.829626e-8, 8.740782e-8, 9.525961e-8)
+                    prepend rel physics:filteredPairs = [
+                        </inspire_hand/Geometry/r_base_link/right_ring_1>,
+                        </inspire_hand/Geometry/r_base_link/right_ring_1/right_ring_2>,
+                        </inspire_hand/Geometry/r_base_link/right_ring_1/right_ring_rubber_1>,
+                    ]
+                    float physics:mass = 0.0010074534
+                    quatf physics:principalAxes = (-0.3822392, 0.59487444, 0.3820828, 0.5950045)
+                }
+
+                over "right_little_2" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (-0.000096593474, 0.013170638, 0.0051008957)
+                    float3 physics:diagonalInertia = (1.1666927e-7, 5.1122174e-7, 5.2097784e-7)
+                    prepend rel physics:filteredPairs = [
+                        </inspire_hand/Geometry/r_base_link/right_little_1/right_little_2/right_little_rubber_2/right_little_pad>,
+                        </inspire_hand/Geometry/r_base_link/right_little_1/right_little_rubber_1>,
+                        </inspire_hand/Geometry/r_base_link/right_little_1/right_little_2/right_little_rubber_2/right_little_tip>,
+                        </inspire_hand/Geometry/r_base_link/right_ring_1>,
+                        </inspire_hand/Geometry/r_base_link/right_ring_1/right_ring_2>,
+                        </inspire_hand/Geometry/r_base_link/right_ring_1/right_ring_rubber_1>,
+                        </inspire_hand/Geometry/r_base_link/right_ring_1/right_ring_2/right_ring_rubber_2>,
+                    ]
+                    float physics:mass = 0.0073597566
+                    quatf physics:principalAxes = (-0.000042747182, 0.83191985, 0.55489576, 0.00009930977)
+
+                    over "right_little_rubber_2" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+                    )
+                    {
+                        point3f physics:centerOfMass = (1.6242588e-7, 0.011274895, -0.00012889042)
+                        float3 physics:diagonalInertia = (1.6688558e-8, 7.27275e-8, 7.587271e-8)
+                        prepend rel physics:filteredPairs = [
+                            </inspire_hand/Geometry/r_base_link/right_ring_1>,
+                            </inspire_hand/Geometry/r_base_link/right_ring_1/right_ring_2>,
+                            </inspire_hand/Geometry/r_base_link/right_ring_1/right_ring_2/right_ring_rubber_2>,
+                        ]
+                        float physics:mass = 0.00094469514
+                        quatf physics:principalAxes = (0.08098912, 0.7024493, 0.7024624, 0.080946475)
+
+                        over "right_little_pad" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+                        )
+                        {
+                            point3f physics:centerOfMass = (1.1894516e-8, -0.0009453936, -0.00079354213)
+                            float3 physics:diagonalInertia = (3.9390595e-11, 5.7314018e-11, 8.745914e-11)
+                            prepend rel physics:filteredPairs = </inspire_hand/Geometry/r_base_link/right_little_1/right_little_2/right_little_rubber_2/right_little_tip>
+                            float physics:mass = 0.000041177398
+                            quatf physics:principalAxes = (1, 0, 0, 0)
+                        }
+
+                        over "right_little_tip" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                        )
+                        {
+                            point3f physics:centerOfMass = (-0.00067951094, -6.0248673e-9, -0.0009899694)
+                            float3 physics:diagonalInertia = (4.6863256e-11, 7.642061e-11, 1.0232903e-10)
+                            float physics:mass = 0.00005124986
+                            quatf physics:principalAxes = (1, 0, 0, 0)
+                        }
+                    }
+                }
+            }
+
+            over "palm" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (-0.004874761, -0.007925906, 0.0004072874)
+                float3 physics:diagonalInertia = (0.0000027733547, 0.0000064779088, 0.000009112264)
+                prepend rel physics:filteredPairs = [
+                    </inspire_hand/Geometry/r_base_link/right_index_1>,
+                    </inspire_hand/Geometry/r_base_link/right_little_1>,
+                    </inspire_hand/Geometry/r_base_link/right_middle_1>,
+                    </inspire_hand/Geometry/r_base_link/right_ring_1>,
+                    </inspire_hand/Geometry/r_base_link/right_thumb_1>,
+                    </inspire_hand/Geometry/r_base_link/right_thumb_1/right_thumb_2>,
+                    </inspire_hand/Geometry/r_base_link/right_thumb_1/right_thumb_2/right_thumb_rubber_1>,
+                ]
+                float physics:mass = 0.0103872605
+                quatf physics:principalAxes = (0.93514335, 0.0832041, -0.010976464, -0.34418532)
+            }
+        }
+    }
+
+    over "Physics"
+    {
+        def PhysicsRevoluteJoint "right_thumb_1_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.0003
+            float drive:angular:physics:maxForce = 1.41
+            float drive:angular:physics:stiffness = 0.007
+            uniform token drive:angular:physics:type = "force"
+            bool[] isaac:actuator (
+                displayName = "Actuator"
+            )
+            string isaac:NameOverride (
+                displayName = "Joint Name Override"
+            )
+            token[] isaac:physics:DofOffsetOpOrder (
+                displayName = "Dof Offset Op Order"
+            )
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            prepend rel physics:body0 = </inspire_hand/Geometry/r_base_link>
+            custom rel physics:body1
+            prepend rel physics:body1 = </inspire_hand/Geometry/r_base_link/right_thumb_1>
+            point3f physics:localPos0 = (0.01696, 0.02045, 0.0667)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0, -1, 0, 0)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = 0
+            float physics:upperLimit = 75.000175
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+            custom float urdf:limit:effort = 1
+            custom float urdf:limit:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "right_thumb_2_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.0003
+            float drive:angular:physics:maxForce = 4.5
+            float drive:angular:physics:stiffness = 0.007
+            uniform token drive:angular:physics:type = "force"
+            bool[] isaac:actuator (
+                displayName = "Actuator"
+            )
+            string isaac:NameOverride (
+                displayName = "Joint Name Override"
+            )
+            token[] isaac:physics:DofOffsetOpOrder (
+                displayName = "Dof Offset Op Order"
+            )
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            prepend rel physics:body0 = </inspire_hand/Geometry/r_base_link/right_thumb_1>
+            custom rel physics:body1
+            prepend rel physics:body1 = </inspire_hand/Geometry/r_base_link/right_thumb_1/right_thumb_2>
+            point3f physics:localPos0 = (0.010704, 0.0090376, -0.0065)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (-0.43045893, 0.43045735, -0.56098545, 0.5609875)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = 0
+            float physics:upperLimit = 30.00007
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+            custom float urdf:limit:effort = 1
+            custom float urdf:limit:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "right_thumb_3_joint" (
+            prepend apiSchemas = ["NewtonMimicAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0
+            float drive:angular:physics:maxForce = inf
+            float drive:angular:physics:stiffness = 0
+            uniform token drive:angular:physics:type = "force"
+            bool[] isaac:actuator (
+                displayName = "Actuator"
+            )
+            string isaac:NameOverride (
+                displayName = "Joint Name Override"
+            )
+            token[] isaac:physics:DofOffsetOpOrder (
+                displayName = "Dof Offset Op Order"
+            )
+            float newton:mimicCoef1 = 1.1425
+            rel newton:mimicJoint = </inspire_hand/Physics/right_thumb_2_joint>
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            prepend rel physics:body0 = </inspire_hand/Geometry/r_base_link/right_thumb_1/right_thumb_2>
+            custom rel physics:body1
+            prepend rel physics:body1 = </inspire_hand/Geometry/r_base_link/right_thumb_1/right_thumb_2/right_thumb_3>
+            point3f physics:localPos0 = (-0.041584, 0.037508, 0.0005)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0, -1, 0, 0)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = 0
+            float physics:upperLimit = 20.50043
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+            custom float urdf:limit:effort = 1
+            custom float urdf:limit:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "right_thumb_4_joint" (
+            prepend apiSchemas = ["NewtonMimicAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0
+            float drive:angular:physics:maxForce = inf
+            float drive:angular:physics:stiffness = 0
+            uniform token drive:angular:physics:type = "force"
+            bool[] isaac:actuator (
+                displayName = "Actuator"
+            )
+            string isaac:NameOverride (
+                displayName = "Joint Name Override"
+            )
+            token[] isaac:physics:DofOffsetOpOrder (
+                displayName = "Dof Offset Op Order"
+            )
+            float newton:mimicCoef0 = 0.1
+            float newton:mimicCoef1 = 0.7508
+            rel newton:mimicJoint = </inspire_hand/Physics/right_thumb_3_joint>
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            prepend rel physics:body0 = </inspire_hand/Geometry/r_base_link/right_thumb_1/right_thumb_2/right_thumb_3>
+            custom rel physics:body1
+            prepend rel physics:body1 = </inspire_hand/Geometry/r_base_link/right_thumb_1/right_thumb_2/right_thumb_3/right_thumb_4>
+            point3f physics:localPos0 = (-0.018393, 0.013222, 0.0015)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0, -1, 0, 0)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = 0
+            float physics:upperLimit = 15.899579
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+            custom float urdf:limit:effort = 1
+            custom float urdf:limit:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "right_index_1_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.0005
+            float drive:angular:physics:maxForce = 1.82
+            float drive:angular:physics:stiffness = 0.005
+            uniform token drive:angular:physics:type = "force"
+            bool[] isaac:actuator (
+                displayName = "Actuator"
+            )
+            string isaac:NameOverride (
+                displayName = "Joint Name Override"
+            )
+            token[] isaac:physics:DofOffsetOpOrder (
+                displayName = "Dof Offset Op Order"
+            )
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            prepend rel physics:body0 = </inspire_hand/Geometry/r_base_link>
+            custom rel physics:body1
+            prepend rel physics:body1 = </inspire_hand/Geometry/r_base_link/right_index_1>
+            point3f physics:localPos0 = (-0.00028533, 0.032168, 0.13653)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.6946621, -0.7193362, 0, 0)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = 0
+            float physics:upperLimit = 77.00553
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+            custom float urdf:limit:effort = 1
+            custom float urdf:limit:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "right_index_2_joint" (
+            prepend apiSchemas = ["NewtonMimicAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0
+            float drive:angular:physics:maxForce = inf
+            float drive:angular:physics:stiffness = 0
+            uniform token drive:angular:physics:type = "force"
+            bool[] isaac:actuator (
+                displayName = "Actuator"
+            )
+            string isaac:NameOverride (
+                displayName = "Joint Name Override"
+            )
+            token[] isaac:physics:DofOffsetOpOrder (
+                displayName = "Dof Offset Op Order"
+            )
+            float newton:mimicCoef0 = -0.15
+            float newton:mimicCoef1 = 1.1169
+            rel newton:mimicJoint = </inspire_hand/Physics/right_index_1_joint>
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            prepend rel physics:body0 = </inspire_hand/Geometry/r_base_link/right_index_1>
+            custom rel physics:body1
+            prepend rel physics:body1 = </inspire_hand/Geometry/r_base_link/right_index_1/right_index_2>
+            point3f physics:localPos0 = (0.0071189, 0.031334, 0.0008)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0, -1, 0, 0)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = 0
+            float physics:upperLimit = 87.490654
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+            custom float urdf:limit:effort = 1
+            custom float urdf:limit:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "right_middle_1_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.0007
+            float drive:angular:physics:maxForce = 1.88
+            float drive:angular:physics:stiffness = 0.005
+            uniform token drive:angular:physics:type = "force"
+            bool[] isaac:actuator (
+                displayName = "Actuator"
+            )
+            string isaac:NameOverride (
+                displayName = "Joint Name Override"
+            )
+            token[] isaac:physics:DofOffsetOpOrder (
+                displayName = "Dof Offset Op Order"
+            )
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            prepend rel physics:body0 = </inspire_hand/Geometry/r_base_link>
+            custom rel physics:body1
+            prepend rel physics:body1 = </inspire_hand/Geometry/r_base_link/right_middle_1>
+            point3f physics:localPos0 = (-0.00028533, 0.01285, 0.1371)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.7071081, -0.70710546, 0, 0)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = 0
+            float physics:upperLimit = 77.00553
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+            custom float urdf:limit:effort = 1
+            custom float urdf:limit:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "right_middle_2_joint" (
+            prepend apiSchemas = ["NewtonMimicAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0
+            float drive:angular:physics:maxForce = inf
+            float drive:angular:physics:stiffness = 0
+            uniform token drive:angular:physics:type = "force"
+            bool[] isaac:actuator (
+                displayName = "Actuator"
+            )
+            string isaac:NameOverride (
+                displayName = "Joint Name Override"
+            )
+            token[] isaac:physics:DofOffsetOpOrder (
+                displayName = "Dof Offset Op Order"
+            )
+            float newton:mimicCoef0 = -0.15
+            float newton:mimicCoef1 = 1.1169
+            rel newton:mimicJoint = </inspire_hand/Physics/right_middle_1_joint>
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            prepend rel physics:body0 = </inspire_hand/Geometry/r_base_link/right_middle_1>
+            custom rel physics:body1
+            prepend rel physics:body1 = </inspire_hand/Geometry/r_base_link/right_middle_1/right_middle_2>
+            point3f physics:localPos0 = (0.0071189, 0.031334, 0.0008)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0, -1, 0, 0)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = 0
+            float physics:upperLimit = 87.490654
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+            custom float urdf:limit:effort = 1
+            custom float urdf:limit:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "right_ring_1_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.0005
+            float drive:angular:physics:maxForce = 1.82
+            float drive:angular:physics:stiffness = 0.006
+            uniform token drive:angular:physics:type = "force"
+            bool[] isaac:actuator (
+                displayName = "Actuator"
+            )
+            string isaac:NameOverride (
+                displayName = "Joint Name Override"
+            )
+            token[] isaac:physics:DofOffsetOpOrder (
+                displayName = "Dof Offset Op Order"
+            )
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            prepend rel physics:body0 = </inspire_hand/Geometry/r_base_link>
+            custom rel physics:body1
+            prepend rel physics:body1 = </inspire_hand/Geometry/r_base_link/right_ring_1>
+            point3f physics:localPos0 = (-0.00028533, -0.006387, 0.13691)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.7253894, -0.6883387, 0, 0)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = 0
+            float physics:upperLimit = 77.00553
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+            custom float urdf:limit:effort = 1
+            custom float urdf:limit:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "right_ring_2_joint" (
+            prepend apiSchemas = ["NewtonMimicAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0
+            float drive:angular:physics:maxForce = inf
+            float drive:angular:physics:stiffness = 0
+            uniform token drive:angular:physics:type = "force"
+            bool[] isaac:actuator (
+                displayName = "Actuator"
+            )
+            string isaac:NameOverride (
+                displayName = "Joint Name Override"
+            )
+            token[] isaac:physics:DofOffsetOpOrder (
+                displayName = "Dof Offset Op Order"
+            )
+            float newton:mimicCoef0 = -0.15
+            float newton:mimicCoef1 = 1.1169
+            rel newton:mimicJoint = </inspire_hand/Physics/right_ring_1_joint>
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            prepend rel physics:body0 = </inspire_hand/Geometry/r_base_link/right_ring_1>
+            custom rel physics:body1
+            prepend rel physics:body1 = </inspire_hand/Geometry/r_base_link/right_ring_1/right_ring_2>
+            point3f physics:localPos0 = (0.0071189, 0.031334, 0.0008)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0, -1, 0, 0)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = 0
+            float physics:upperLimit = 87.490654
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+            custom float urdf:limit:effort = 1
+            custom float urdf:limit:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "right_little_1_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.0003
+            float drive:angular:physics:maxForce = 1.68
+            float drive:angular:physics:stiffness = 0.006
+            uniform token drive:angular:physics:type = "force"
+            bool[] isaac:actuator (
+                displayName = "Actuator"
+            )
+            string isaac:NameOverride (
+                displayName = "Joint Name Override"
+            )
+            token[] isaac:physics:DofOffsetOpOrder (
+                displayName = "Dof Offset Op Order"
+            )
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            prepend rel physics:body0 = </inspire_hand/Geometry/r_base_link>
+            custom rel physics:body1
+            prepend rel physics:body1 = </inspire_hand/Geometry/r_base_link/right_little_1>
+            point3f physics:localPos0 = (-0.00028533, -0.025587, 0.1357)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.74313945, -0.6691366, 0, 0)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = 0
+            float physics:upperLimit = 77.00553
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+            custom float urdf:limit:effort = 1
+            custom float urdf:limit:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "right_little_2_joint" (
+            prepend apiSchemas = ["NewtonMimicAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0
+            float drive:angular:physics:maxForce = inf
+            float drive:angular:physics:stiffness = 0
+            uniform token drive:angular:physics:type = "force"
+            bool[] isaac:actuator (
+                displayName = "Actuator"
+            )
+            string isaac:NameOverride (
+                displayName = "Joint Name Override"
+            )
+            token[] isaac:physics:DofOffsetOpOrder (
+                displayName = "Dof Offset Op Order"
+            )
+            float newton:mimicCoef0 = -0.15
+            float newton:mimicCoef1 = 1.1169
+            rel newton:mimicJoint = </inspire_hand/Physics/right_little_1_joint>
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            prepend rel physics:body0 = </inspire_hand/Geometry/r_base_link/right_little_1>
+            custom rel physics:body1
+            prepend rel physics:body1 = </inspire_hand/Geometry/r_base_link/right_little_1/right_little_2>
+            point3f physics:localPos0 = (0.0071189, 0.031334, 0.0008)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0, -1, 0, 0)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = 0
+            float physics:upperLimit = 87.490654
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+            custom float urdf:limit:effort = 1
+            custom float urdf:limit:velocity = 0
+        }
+
+        def PhysicsFixedJoint "root_joint"
+        {
+            custom rel physics:body0
+            prepend rel physics:body0 = </inspire_hand>
+            custom rel physics:body1
+            prepend rel physics:body1 = </inspire_hand/Geometry/r_base_link>
+            point3f physics:localPos0 = (0, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "right_thumb_rubber_3_joint"
+        {
+            custom rel physics:body0
+            prepend rel physics:body0 = </inspire_hand/Geometry/r_base_link/right_thumb_1/right_thumb_2/right_thumb_3/right_thumb_4>
+            custom rel physics:body1
+            prepend rel physics:body1 = </inspire_hand/Geometry/r_base_link/right_thumb_1/right_thumb_2/right_thumb_3/right_thumb_4/right_thumb_rubber_3>
+            point3f physics:localPos0 = (-0.001618, 0.009709, 0.006)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (-0.6702149, 0.20799267, -0.6825223, -0.20424086)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "right_thumb_pad_joint"
+        {
+            custom rel physics:body0
+            prepend rel physics:body0 = </inspire_hand/Geometry/r_base_link/right_thumb_1/right_thumb_2/right_thumb_3/right_thumb_4/right_thumb_rubber_3>
+            custom rel physics:body1
+            prepend rel physics:body1 = </inspire_hand/Geometry/r_base_link/right_thumb_1/right_thumb_2/right_thumb_3/right_thumb_4/right_thumb_rubber_3/right_thumb_pad>
+            point3f physics:localPos0 = (0.000019730616, 0.007876839, -0.0010876491)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.98693997, -0.16083226, -0.008965063, -0.0014536148)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "right_thumb_tip_joint"
+        {
+            custom rel physics:body0
+            prepend rel physics:body0 = </inspire_hand/Geometry/r_base_link/right_thumb_1/right_thumb_2/right_thumb_3/right_thumb_4/right_thumb_rubber_3>
+            custom rel physics:body1
+            prepend rel physics:body1 = </inspire_hand/Geometry/r_base_link/right_thumb_1/right_thumb_2/right_thumb_3/right_thumb_4/right_thumb_rubber_3/right_thumb_tip>
+            point3f physics:localPos0 = (0.0001370711, 0.015037611, -0.0075415634)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.7817367, -0.623483, -0.012450228, -0.0013189509)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "right_thumb_rubber_2_joint"
+        {
+            custom rel physics:body0
+            prepend rel physics:body0 = </inspire_hand/Geometry/r_base_link/right_thumb_1/right_thumb_2/right_thumb_3>
+            custom rel physics:body1
+            prepend rel physics:body1 = </inspire_hand/Geometry/r_base_link/right_thumb_1/right_thumb_2/right_thumb_3/right_thumb_rubber_2>
+            point3f physics:localPos0 = (-0.00507, 0.011874, 0.0075)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (-0.6068596, 0.35679206, -0.61769503, -0.35053346)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "right_thumb_rubber_1_joint"
+        {
+            custom rel physics:body0
+            prepend rel physics:body0 = </inspire_hand/Geometry/r_base_link/right_thumb_1/right_thumb_2>
+            custom rel physics:body1
+            prepend rel physics:body1 = </inspire_hand/Geometry/r_base_link/right_thumb_1/right_thumb_2/right_thumb_rubber_1>
+            point3f physics:localPos0 = (-0.013047, 0.031386, 0.0079991)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (-0.6260834, 0.32403147, -0.6326149, -0.32065806)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "right_index_rubber_1_joint"
+        {
+            custom rel physics:body0
+            prepend rel physics:body0 = </inspire_hand/Geometry/r_base_link/right_index_1>
+            custom rel physics:body1
+            prepend rel physics:body1 = </inspire_hand/Geometry/r_base_link/right_index_1/right_index_rubber_1>
+            point3f physics:localPos0 = (0.010962, 0.015475, 0.0058991)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.7067159, -0.023508266, 0.706716, 0.023505671)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "right_index_rubber_2_joint"
+        {
+            bool[] isaac:actuator (
+                displayName = "Actuator"
+            )
+            string isaac:NameOverride (
+                displayName = "Joint Name Override"
+            )
+            token[] isaac:physics:DofOffsetOpOrder (
+                displayName = "Dof Offset Op Order"
+            )
+            custom rel physics:body0
+            prepend rel physics:body0 = </inspire_hand/Geometry/r_base_link/right_index_1/right_index_2>
+            custom rel physics:body1
+            prepend rel physics:body1 = </inspire_hand/Geometry/r_base_link/right_index_1/right_index_2/right_index_rubber_2>
+            point3f physics:localPos0 = (0.0070147, 0.012486, 0.0050557)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.70568174, 0.04486981, 0.70597833, -0.039931577)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "right_index_pad_joint"
+        {
+            custom rel physics:body0
+            prepend rel physics:body0 = </inspire_hand/Geometry/r_base_link/right_index_1/right_index_2/right_index_rubber_2>
+            custom rel physics:body1
+            prepend rel physics:body1 = </inspire_hand/Geometry/r_base_link/right_index_1/right_index_2/right_index_rubber_2/right_index_pad>
+            point3f physics:localPos0 = (0.000030024381, 0.023788208, 0.005621656)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.9993929, 0.03483884, -0.000028115373, -0.0001801464)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "right_index_tip_joint"
+        {
+            custom rel physics:body0
+            prepend rel physics:body0 = </inspire_hand/Geometry/r_base_link/right_index_1/right_index_2/right_index_rubber_2>
+            custom rel physics:body1
+            prepend rel physics:body1 = </inspire_hand/Geometry/r_base_link/right_index_1/right_index_2/right_index_rubber_2/right_index_tip>
+            point3f physics:localPos0 = (0.000013021717, 0.031221027, 0.0024573512)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.59357333, -0.38745788, -0.38428262, -0.5915014)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "right_middle_rubber_1_joint"
+        {
+            custom rel physics:body0
+            prepend rel physics:body0 = </inspire_hand/Geometry/r_base_link/right_middle_1>
+            custom rel physics:body1
+            prepend rel physics:body1 = </inspire_hand/Geometry/r_base_link/right_middle_1/right_middle_rubber_1>
+            point3f physics:localPos0 = (0.010962, 0.015475, 0.0059)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.7067159, -0.023508266, 0.706716, 0.023505671)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "right_middle_rubber_2_joint"
+        {
+            custom rel physics:body0
+            prepend rel physics:body0 = </inspire_hand/Geometry/r_base_link/right_middle_1/right_middle_2>
+            custom rel physics:body1
+            prepend rel physics:body1 = </inspire_hand/Geometry/r_base_link/right_middle_1/right_middle_2/right_middle_rubber_2>
+            point3f physics:localPos0 = (0.0072845, 0.012518, 0.0050018)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.70501715, 0.05432164, 0.7052848, -0.050727952)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "right_middle_pad_joint"
+        {
+            custom rel physics:body0
+            prepend rel physics:body0 = </inspire_hand/Geometry/r_base_link/right_middle_1/right_middle_2/right_middle_rubber_2>
+            custom rel physics:body1
+            prepend rel physics:body1 = </inspire_hand/Geometry/r_base_link/right_middle_1/right_middle_2/right_middle_rubber_2/right_middle_pad>
+            point3f physics:localPos0 = (0.000052543808, 0.027501814, 0.005459817)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.99999666, -0.0025836073, -6.763468e-8, 0.000026115418)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "right_middle_tip_joint"
+        {
+            custom rel physics:body0
+            prepend rel physics:body0 = </inspire_hand/Geometry/r_base_link/right_middle_1/right_middle_2/right_middle_rubber_2>
+            custom rel physics:body1
+            prepend rel physics:body1 = </inspire_hand/Geometry/r_base_link/right_middle_1/right_middle_2/right_middle_rubber_2/right_middle_tip>
+            point3f physics:localPos0 = (0.000021443875, 0.034793805, 0.0022343143)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.6044061, -0.37281343, -0.36700743, -0.60084015)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "right_ring_rubber_1_joint"
+        {
+            custom rel physics:body0
+            prepend rel physics:body0 = </inspire_hand/Geometry/r_base_link/right_ring_1>
+            custom rel physics:body1
+            prepend rel physics:body1 = </inspire_hand/Geometry/r_base_link/right_ring_1/right_ring_rubber_1>
+            point3f physics:localPos0 = (0.010962, 0.015475, 0.0059)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.7067159, -0.023508266, 0.706716, 0.023505671)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "right_ring_rubber_2_joint"
+        {
+            custom rel physics:body0
+            prepend rel physics:body0 = </inspire_hand/Geometry/r_base_link/right_ring_1/right_ring_2>
+            custom rel physics:body1
+            prepend rel physics:body1 = </inspire_hand/Geometry/r_base_link/right_ring_1/right_ring_2/right_ring_rubber_2>
+            point3f physics:localPos0 = (0.006853394, 0.012369348, 0.005085202)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.7054384, 0.04854601, 0.70604336, -0.038765445)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "right_ring_pad_joint"
+        {
+            custom rel physics:body0
+            prepend rel physics:body0 = </inspire_hand/Geometry/r_base_link/right_ring_1/right_ring_2/right_ring_rubber_2>
+            custom rel physics:body1
+            prepend rel physics:body1 = </inspire_hand/Geometry/r_base_link/right_ring_1/right_ring_2/right_ring_rubber_2/right_ring_pad>
+            point3f physics:localPos0 = (-0.00003192524, 0.023788208, 0.0056216456)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.9993929, 0.034838695, 0.000032890468, 0.00020589748)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "right_ring_tip_joint"
+        {
+            custom rel physics:body0
+            prepend rel physics:body0 = </inspire_hand/Geometry/r_base_link/right_ring_1/right_ring_2/right_ring_rubber_2>
+            custom rel physics:body1
+            prepend rel physics:body1 = </inspire_hand/Geometry/r_base_link/right_ring_1/right_ring_2/right_ring_rubber_2/right_ring_tip>
+            point3f physics:localPos0 = (-0.000014057839, 0.031221027, 0.0024573456)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.591447, -0.3841929, -0.38754728, -0.5936273)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "right_little_rubber_1_joint"
+        {
+            custom rel physics:body0
+            prepend rel physics:body0 = </inspire_hand/Geometry/r_base_link/right_little_1>
+            custom rel physics:body1
+            prepend rel physics:body1 = </inspire_hand/Geometry/r_base_link/right_little_1/right_little_rubber_1>
+            point3f physics:localPos0 = (0.010962, 0.015475, 0.0059)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.7067159, -0.023508266, 0.706716, 0.023505671)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "right_little_rubber_2_joint"
+        {
+            custom rel physics:body0
+            prepend rel physics:body0 = </inspire_hand/Geometry/r_base_link/right_little_1/right_little_2>
+            custom rel physics:body1
+            prepend rel physics:body1 = </inspire_hand/Geometry/r_base_link/right_little_1/right_little_2/right_little_rubber_2>
+            point3f physics:localPos0 = (0.0060598, 0.012028, 0.0051)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.7071026, 0.002440812, 0.70710254, -0.0024382146)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "right_little_pad_joint"
+        {
+            custom rel physics:body0
+            prepend rel physics:body0 = </inspire_hand/Geometry/r_base_link/right_little_1/right_little_2/right_little_rubber_2>
+            custom rel physics:body1
+            prepend rel physics:body1 = </inspire_hand/Geometry/r_base_link/right_little_1/right_little_2/right_little_rubber_2/right_little_pad>
+            point3f physics:localPos0 = (3.469447e-18, 0.01581066, 0.0062245093)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.9931447, 0.1168915, 0, 1.9428903e-16)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "right_little_tip_joint"
+        {
+            custom rel physics:body0
+            prepend rel physics:body0 = </inspire_hand/Geometry/r_base_link/right_little_1/right_little_2/right_little_rubber_2>
+            custom rel physics:body1
+            prepend rel physics:body1 = </inspire_hand/Geometry/r_base_link/right_little_1/right_little_2/right_little_rubber_2/right_little_tip>
+            point3f physics:localPos0 = (0, 0.023528129, 0.003647931)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.5852948, -0.39677438, -0.3967741, -0.58529514)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "palm_joint"
+        {
+            custom rel physics:body0
+            prepend rel physics:body0 = </inspire_hand/Geometry/r_base_link>
+            custom rel physics:body1
+            prepend rel physics:body1 = </inspire_hand/Geometry/r_base_link/palm>
+            point3f physics:localPos0 = (0.014363, -0.0044514, 0.10148)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.49999815, 0.5, 0.50000185, 0.5)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+    }
+}
+
+def PhysicsScene "PhysicsScene" (
+    prepend apiSchemas = ["NewtonSceneAPI", "PhysxSceneAPI"]
+)
+{
+}
+
+over "Render"
+{
+    over "OmniverseKit"
+    {
+        over "HydraTextures"
+        {
+            over "omni_kit_widget_viewport_ViewportTexture_0"
+            {
+                bool omni:rtx:rt:ecoMode:enabled
+            }
+        }
+    }
+}
+

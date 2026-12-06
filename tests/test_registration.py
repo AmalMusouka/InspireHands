@@ -12,8 +12,6 @@ import InspireHandsManipulation.tasks  # noqa: F401
 
 def test_task_registrations():
     """The project tasks must expose valid environment and agent entry points."""
-    assert all(
-        not str(spec.kwargs.get("env_cfg_entry_point", "")).startswith("InspireHandsManipulation.tasks")
-        for spec in gym.registry.values()
-    )
-
+    spec = gym.spec("Inspire-Relocate-v0")
+    assert spec.entry_point == "isaaclab.envs:ManagerBasedRLEnv"
+    assert spec.kwargs["env_cfg_entry_point"] == "InspireHandsManipulation.tasks.relocate_env_cfg:RelocateEnvCfg"

@@ -1,0 +1,417 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.1.3"
+    }
+    defaultPrim = "inspire_hand"
+    doc = """Generated from Composed Stage of root layer /tmp/tmps57dfvkj/inspire_hand.usdc
+
+
+Generated from Composed Stage of root layer /tmp/urdf_import_inspire_hand_ska1k3le/usdex_inspire_hand/inspire_hand.usdc
+
+
+Generated from Composed Stage of root layer /tmp/urdf_import_inspire_hand_ska1k3le/temp_inspire_hand/inspire_hand.usd
+
+
+Generated from Composed Stage of root layer /home/stevfeng/Desktop/Siggraph26_dex_hand/module_1_start/inspire_urdf/urdf/inspire_hand/payloads/base.usd
+"""
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    subLayers = [
+        @./physics.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "inspire_hand"
+{
+    over "Physics"
+    {
+        over "right_thumb_1_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            bool[] isaac:actuator (
+                displayName = "Actuator"
+            )
+            string isaac:NameOverride (
+                displayName = "Joint Name Override"
+            )
+            token[] isaac:physics:DofOffsetOpOrder (
+                displayName = "Dof Offset Op Order"
+            )
+            float physxJoint:maxJointVelocity = 107
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "right_thumb_2_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            bool[] isaac:actuator (
+                displayName = "Actuator"
+            )
+            string isaac:NameOverride (
+                displayName = "Joint Name Override"
+            )
+            token[] isaac:physics:DofOffsetOpOrder (
+                displayName = "Dof Offset Op Order"
+            )
+            float physxJoint:maxJointVelocity = 70
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "right_thumb_3_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            bool[] isaac:actuator (
+                displayName = "Actuator"
+            )
+            string isaac:NameOverride (
+                displayName = "Joint Name Override"
+            )
+            token[] isaac:physics:DofOffsetOpOrder (
+                displayName = "Dof Offset Op Order"
+            )
+            float physxJoint:maxJointVelocity = inf
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "right_thumb_4_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            bool[] isaac:actuator (
+                displayName = "Actuator"
+            )
+            string isaac:NameOverride (
+                displayName = "Joint Name Override"
+            )
+            token[] isaac:physics:DofOffsetOpOrder (
+                displayName = "Dof Offset Op Order"
+            )
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "right_index_1_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            bool[] isaac:actuator (
+                displayName = "Actuator"
+            )
+            string isaac:NameOverride (
+                displayName = "Joint Name Override"
+            )
+            token[] isaac:physics:DofOffsetOpOrder (
+                displayName = "Dof Offset Op Order"
+            )
+            float physxJoint:maxJointVelocity = 260
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "right_index_2_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            bool[] isaac:actuator (
+                displayName = "Actuator"
+            )
+            string isaac:NameOverride (
+                displayName = "Joint Name Override"
+            )
+            token[] isaac:physics:DofOffsetOpOrder (
+                displayName = "Dof Offset Op Order"
+            )
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "right_middle_1_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            bool[] isaac:actuator (
+                displayName = "Actuator"
+            )
+            string isaac:NameOverride (
+                displayName = "Joint Name Override"
+            )
+            token[] isaac:physics:DofOffsetOpOrder (
+                displayName = "Dof Offset Op Order"
+            )
+            float physxJoint:maxJointVelocity = 260
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "right_middle_2_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            bool[] isaac:actuator (
+                displayName = "Actuator"
+            )
+            string isaac:NameOverride (
+                displayName = "Joint Name Override"
+            )
+            token[] isaac:physics:DofOffsetOpOrder (
+                displayName = "Dof Offset Op Order"
+            )
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "right_ring_1_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            bool[] isaac:actuator (
+                displayName = "Actuator"
+            )
+            string isaac:NameOverride (
+                displayName = "Joint Name Override"
+            )
+            token[] isaac:physics:DofOffsetOpOrder (
+                displayName = "Dof Offset Op Order"
+            )
+            float physxJoint:maxJointVelocity = 260
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "right_ring_2_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            bool[] isaac:actuator (
+                displayName = "Actuator"
+            )
+            string isaac:NameOverride (
+                displayName = "Joint Name Override"
+            )
+            token[] isaac:physics:DofOffsetOpOrder (
+                displayName = "Dof Offset Op Order"
+            )
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "right_little_1_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            bool[] isaac:actuator (
+                displayName = "Actuator"
+            )
+            string isaac:NameOverride (
+                displayName = "Joint Name Override"
+            )
+            token[] isaac:physics:DofOffsetOpOrder (
+                displayName = "Dof Offset Op Order"
+            )
+            float physxJoint:maxJointVelocity = 260
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "right_little_2_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            bool[] isaac:actuator (
+                displayName = "Actuator"
+            )
+            string isaac:NameOverride (
+                displayName = "Joint Name Override"
+            )
+            token[] isaac:physics:DofOffsetOpOrder (
+                displayName = "Dof Offset Op Order"
+            )
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "right_index_pad_joint"
+        {
+            bool[] isaac:actuator (
+                displayName = "Actuator"
+            )
+            string isaac:NameOverride (
+                displayName = "Joint Name Override"
+            )
+            token[] isaac:physics:DofOffsetOpOrder (
+                displayName = "Dof Offset Op Order"
+            )
+        }
+
+        over "right_ring_rubber_1_joint"
+        {
+            bool[] isaac:actuator (
+                displayName = "Actuator"
+            )
+            string isaac:NameOverride (
+                displayName = "Joint Name Override"
+            )
+            token[] isaac:physics:DofOffsetOpOrder (
+                displayName = "Dof Offset Op Order"
+            )
+        }
+    }
+
+    over "Geometry"
+    {
+        over "r_base_link"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            float3 xformOp:scale = (1, 1, 1)
+            float3 xformOp:translate = (0, 0, 0)
+            token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "right_thumb_1"
+            {
+                over "right_thumb_2"
+                {
+                    over "right_thumb_3"
+                    {
+                        over "right_thumb_4"
+                        {
+                            over "right_thumb_rubber_3"
+                            {
+                                over "right_thumb_pad"
+                                {
+                                }
+
+                                over "right_thumb_tip"
+                                {
+                                }
+                            }
+                        }
+
+                        over "right_thumb_rubber_2"
+                        {
+                        }
+                    }
+
+                    over "right_thumb_rubber_1"
+                    {
+                    }
+                }
+            }
+
+            over "right_index_1"
+            {
+                over "right_index_rubber_1"
+                {
+                }
+
+                over "right_index_2"
+                {
+                    over "right_index_rubber_2"
+                    {
+                        over "right_index_pad"
+                        {
+                        }
+
+                        over "right_index_tip"
+                        {
+                        }
+                    }
+                }
+            }
+
+            over "right_middle_1"
+            {
+                over "right_middle_rubber_1"
+                {
+                }
+
+                over "right_middle_2"
+                {
+                    over "right_middle_rubber_2"
+                    {
+                        over "right_middle_pad"
+                        {
+                        }
+
+                        over "right_middle_tip"
+                        {
+                        }
+                    }
+                }
+            }
+
+            over "right_ring_1"
+            {
+                over "right_ring_rubber_1"
+                {
+                }
+
+                over "right_ring_2"
+                {
+                    over "right_ring_rubber_2"
+                    {
+                        over "right_ring_pad"
+                        {
+                        }
+
+                        over "right_ring_tip"
+                        {
+                        }
+                    }
+                }
+            }
+
+            over "right_little_1"
+            {
+                over "right_little_rubber_1"
+                {
+                }
+
+                over "right_little_2"
+                {
+                    over "right_little_rubber_2"
+                    {
+                        over "right_little_pad"
+                        {
+                        }
+
+                        over "right_little_tip"
+                        {
+                        }
+                    }
+                }
+            }
+
+            over "palm"
+            {
+            }
+        }
+    }
+}
+
+over "Render"
+{
+    over "OmniverseKit"
+    {
+        over "HydraTextures"
+        {
+            over "omni_kit_widget_viewport_ViewportTexture_0"
+            {
+                bool omni:rtx:rt:ecoMode:enabled
+            }
+        }
+    }
+}
+
+over "PhysicsScene"
+{
+    uint physxScene:timeStepsPerSecond = 120
+}
+
