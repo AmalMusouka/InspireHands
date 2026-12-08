@@ -4,6 +4,7 @@ from dataclasses import replace
 from isaaclab.app import add_launcher_args, launch_simulation
 
 parser = argparse.ArgumentParser()
+parser.add_argument("--physics", type=str, default="newton_mjwarp")
 add_launcher_args(parser)
 args_cli = parser.parse_args()
 
@@ -11,18 +12,23 @@ args_cli = parser.parse_args()
 def main():
     import isaaclab.sim as sim_utils
 
-    sim_cfg = sim_utils.SimulationCfg(device=args_cli.device)
-    with launch_simulation(sim_cfg, args_cli):
+    from isaaclab_tasks.utils import resolve_task_config
+
+    import InspireHandsManipulation.tasks  # noqa: F401
+
+    cfg, _ = resolve_task_config("Inspire-Relocate-v0", "", overrides=[f"physics={args_cli.physics}"])
+    cfg.scene.num_envs = 1
+    cfg.sim.device = args_cli.device
+    cfg.episode_length_s = 60.0
+    args_cli.physics = None
+
+    with launch_simulation(cfg, args_cli):
         import torch
 
         from isaaclab.envs import ManagerBasedRLEnv
 
         from InspireHandsManipulation.tasks.relocate_env_cfg import RelocateEnvCfg
 
-        cfg = RelocateEnvCfg()
-        cfg.scene.num_envs = 1
-        cfg.sim.device = args_cli.device
-        cfg.episode_length_s = 60.0
         cfg.scene.hand.init_state = replace(cfg.scene.hand.init_state, rot=(0.0, 0.7071, 0.0, 0.7071))
         env = ManagerBasedRLEnv(cfg=cfg)
         hand = env.scene["hand"]

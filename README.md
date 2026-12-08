@@ -61,12 +61,19 @@ uv run --extra isaacsim isaaclab random_agent --task Inspire-Relocate-v0 physics
 The environment defaults to the Newton backend. The Newton preset pins the `euler` integrator because the
 hand's low-inertia joints diverge with `implicitfast`.
 
-To watch the scripted hand reach across the desk towards the cube (grasping is not part of this demo yet):
+To watch the scripted grasp-and-lift demo (the hand reaches from its home pose
+across the desk along a smooth minimum-jerk trajectory, descends onto the cube,
+closes through contact, and carries it up):
 
 ```bash
 uv run python scripts/run_env.py --viz kit --physics newton_mjwarp
 uv run --extra isaacsim python scripts/run_env.py --viz kit --physics isaacsim_physx
 ```
+
+The demo prints the cube height during the lift and finishes each episode with
+`LIFTED` once the cube rises at least `--success-rise` metres (default 0.20 m).
+Pass `--trials N` to repeat the grasp with a freshly randomised cube, or
+`--loop` to keep going until interrupted.
 
 ## Project structure
 

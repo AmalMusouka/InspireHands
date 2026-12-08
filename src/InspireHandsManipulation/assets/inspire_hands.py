@@ -36,16 +36,16 @@ INSPIRE_HAND_CFG = ArticulationCfg(
     actuators={
         "driven": ImplicitActuatorCfg(
             joint_names_expr=DRIVEN,
-            stiffness=80.0,
-            damping=8.0,
+            stiffness=200.0,
+            damping=20.0,
             armature=0.01,
         ),
         "followers": ImplicitActuatorCfg(
             joint_names_expr=FOLLOWERS,
-            stiffness=0.3,
-            damping=0.03,
-            effort_limit_sim=2.0,
-            velocity_limit_sim=5.0,
+            stiffness=15.0,
+            damping=1.5,
+            effort_limit_sim=20.0,
+            velocity_limit_sim=20.0,
             armature=0.01,
         ),
     },

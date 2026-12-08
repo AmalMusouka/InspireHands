@@ -32,14 +32,14 @@ class TableSceneCfg(InteractiveSceneCfg):
     cube = RigidObjectCfg(
         prim_path="{ENV_REGEX_NS}/Cube",
         spawn=sim_utils.CuboidCfg(
-            size=(0.057, 0.057, 0.057),
+            size=(0.05, 0.05, 0.05),
             rigid_props=sim_utils.RigidBodyPropertiesCfg(),
-            mass_props=MassCfg(mass=0.1),
+            mass_props=MassCfg(mass=0.03),
             collision_props=sim_utils.CollisionPropertiesCfg(),
             visual_material=sim_utils.PreviewSurfaceCfg(diffuse_color=(0.8, 0.1, 0.1)),
             physics_material=sim_utils.RigidBodyMaterialCfg(static_friction=2.0, dynamic_friction=2.0),
         ),
-        init_state=RigidObjectCfg.InitialStateCfg(pos=(0.9, 0.0, 0.78)),
+        init_state=RigidObjectCfg.InitialStateCfg(pos=(0.9, 0.0, 0.775)),
     )
 
     hand: ArticulationCfg = replace(INSPIRE_HAND_CFG, prim_path="{ENV_REGEX_NS}/Hand")

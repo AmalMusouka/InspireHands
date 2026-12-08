@@ -19,7 +19,7 @@ from isaaclab_tasks.utils import PresetCfg
 from . import relocate_mdp as rmdp
 from .table_scene_cfg import TableSceneCfg
 
-CUBE_REST_Z = 0.7785
+CUBE_REST_Z = 0.775
 
 
 @configclass
@@ -88,6 +88,7 @@ class RewardsCfg:
     approach = RewTerm(func=rmdp.cube_to_hand_distance, weight=-0.5)
     reach_fine = RewTerm(func=rmdp.cube_to_hand_distance_exp, weight=1.0, params={"sigma": 0.1})
     grasp = RewTerm(func=rmdp.grasp_reward, weight=2.0, params={"sigma": 0.05})
+    grasp_success = RewTerm(func=rmdp.grasp_success_reward, weight=5.0, params={"threshold": 0.05})
     grasp_lift = RewTerm(
         func=rmdp.grasp_and_lift_reward,
         weight=2.0,

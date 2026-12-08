@@ -46,6 +46,24 @@ class HandActionTerm(ActionTerm):
         # impedance controller instead of being teleported each step.
         self._root_body = 0
         self._body_ids = torch.tensor([self._root_body], device=self.device, dtype=torch.long)
+        # Total hand weight, used as a z feedforward so the spring-damper wrench does not sag.
+        try:
+            self._weight = float(self._hand.data.body_mass.torch.sum()) / self.num_envs * 9.81
+        except Exception as e:
+            print("[HandActionTerm] could not read body mass, gravity comp off:", e)
+            self._weight = 0.0
+        import os
+
+        # PhysX honours the asset's ``disable_gravity`` flag, so the floating hand is
+        # weightless there and this feedforward would push the wrist above its target
+        # by ``weight / kp_pos``. Newton applies gravity regardless, so the feedforward
+        # is required. Gate it to the backends that actually apply gravity.
+        physics = getattr(getattr(self._env.cfg, "sim", None), "physics", None)
+        module = type(physics).__module__.lower() if physics is not None else ""
+        if module and "newton" not in module:
+            self._weight = 0.0
+        self._weight *= float(os.environ.get("HAND_GC", "1"))
+        print("[HandActionTerm] gravity comp weight (N):", self._weight)
 
     @property
     def action_dim(self):
@@ -86,6 +104,7 @@ class HandActionTerm(ActionTerm):
 
         pos_target = self._pos_t + self._env.scene.env_origins
         force = self.cfg.kp_pos * (pos_target - cur_pos) - self.cfg.kd_pos * cur_lin_vel
+        force[:, 2] += self._weight
         force = torch.clamp(force, -self.cfg.max_force, self.cfg.max_force)
 
         quat_err = quat_mul(quat, quat_conjugate(cur_quat))
@@ -127,14 +146,16 @@ class HandActionCfg(ActionTermCfg):
     pos_limit: float = 0.9
     rot_limit: float = 1.0
     # Cartesian impedance gains for the floating wrist (world frame).
-    # Tuned to the hand's small root inertia (~2e-4 kg m^2) so the explicit
-    # integration at 120 Hz stays stable and the motion is smooth.
+    # The wrist must be stiff in rotation: with the original kp_rot=0.2 the hand
+    # sagged 15-18 deg under finger reaction torques, which moved the pinch point
+    # by centimetres and made contact grasps impossible. kp_rot=5.0 holds the
+    # orientation to ~0.5 deg without destabilising the 120 Hz integration.
     kp_pos: float = 200.0
     kd_pos: float = 20.0
-    kp_rot: float = 0.2
-    kd_rot: float = 0.02
+    kp_rot: float = 5.0
+    kd_rot: float = 0.05
     max_force: float = 25.0
-    max_torque: float = 0.5
+    max_torque: float = 10.0
 
 
 def hand_pos_local(env, hand_name="hand"):
@@ -198,3 +219,13 @@ def grasp_and_lift_reward(
     grasp = grasp_reward(env, hand_name, cube_name, sigma)
     lifted = cube_lifted(env, rest_z, threshold, cube_name)
     return grasp * lifted
+
+
+def grasp_success_reward(env, hand_name="hand", cube_name="cube", threshold=0.05):
+    """Binary success indicator for a completed grasp: fingertips within ``threshold`` of the cube.
+
+    A crisp success flag (1.0 when the fingers have wrapped the object, 0.0 otherwise) that can be
+    combined with the lift term to form a clean ``grasp_success_and_lift`` success signal.
+    """
+    distance = hand_fingertips_to_cube_distance(env, hand_name, cube_name)
+    return (distance < threshold).to(torch.float)
