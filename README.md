@@ -62,7 +62,7 @@ The environment defaults to the Newton backend. The Newton preset pins the `eule
 hand's low-inertia joints diverge with `implicitfast`.
 
 To watch the scripted grasp-and-lift demo (the hand reaches from its home pose
-across the desk along a smooth minimum-jerk trajectory, descends onto the cube,
+across the desk along a curved minimum-jerk trajectory, descends onto the cube,
 closes through contact, and carries it up):
 
 ```bash

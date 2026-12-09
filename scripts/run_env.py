@@ -14,6 +14,7 @@ The script prints the cube height during the lift and finishes each episode with
 """
 
 import argparse
+import math
 
 from isaaclab.app import add_launcher_args, launch_simulation
 
@@ -37,8 +38,13 @@ parser.add_argument(
 )
 parser.add_argument("--hover", type=float, default=0.06, help="Hover height above the grasp pose.")
 parser.add_argument("--reach-steps", type=int, default=24, help="Steps for the force-driven reach to the hover point.")
-parser.add_argument("--reach-arc", type=float, default=0.05, help="Lateral bulge of the reach path (m).")
-parser.add_argument("--reach-lift", type=float, default=0.04, help="Upward bulge of the reach path (m).")
+parser.add_argument("--reach-arc", type=float, default=0.14, help="Lateral bulge of the reach path (m).")
+parser.add_argument("--reach-lift", type=float, default=0.12, help="Upward bulge of the reach path (m).")
+parser.add_argument("--reach-roll", type=float, default=0.20, help="Peak wrist yaw during the reach (rad).")
+parser.add_argument("--reach-pitch", type=float, default=0.12, help="Peak wrist pitch during the reach (rad).")
+parser.add_argument(
+    "--handoff-speed", type=float, default=0.05, help="Downward speed at the reach/descent handoff (m/s)."
+)
 parser.add_argument("--descend-steps", type=int, default=16, help="Steps for the smooth descent onto the grasp pose.")
 parser.add_argument(
     "--descend-mode",
@@ -48,6 +54,7 @@ parser.add_argument(
     help="Drive the descent with the impedance target or a scripted pose blend.",
 )
 parser.add_argument("--settle-steps", type=int, default=6, help="Steps to settle at the hover and grasp poses.")
+parser.add_argument("--trace", action="store_true", help="Print the hand path during reach and descent.")
 parser.add_argument("--close-steps", type=int, default=40, help="Steps to close the fingers on the cube.")
 parser.add_argument(
     "--descend-thumb",
@@ -62,6 +69,11 @@ args_cli = parser.parse_args()
 def minjerk(u):
     """Minimum-jerk easing for smooth, human-like acceleration and deceleration."""
     return 10.0 * u**3 - 15.0 * u**4 + 6.0 * u**5
+
+
+def hermite01(u, m0, m1):
+    """Cubic Hermite from 0 to 1 with endpoint slopes ``m0`` and ``m1``."""
+    return (3.0 * u**2 - 2.0 * u**3) + (u**3 - 2.0 * u**2 + u) * m0 + (u**3 - u**2) * m1
 
 
 def main():
@@ -104,7 +116,9 @@ def main():
         joint0 = torch.zeros(n, hand.num_joints, device=device)
         base_offset = torch.tensor(args_cli.approach, device=device)
 
-        def step(fingers, nsteps, target=None, thumb=0.0):
+        trace_t = [0]
+
+        def step(fingers, nsteps, target=None, thumb=0.0, roll=None, pitch=None):
             for _ in range(nsteps):
                 actions.zero_()
                 actions[:, 6] = thumb
@@ -112,7 +126,20 @@ def main():
                 actions[:, 8:12] = fingers
                 if target is not None:
                     term._pos_t[:] = target
+                if pitch is not None:
+                    term._eul_t[:, 0] = pitch
+                if roll is not None:
+                    term._eul_t[:, 2] = roll
                 env.step(actions)
+                if args_cli.trace:
+                    p = hand_local()[0].tolist()
+                    print(
+                        f"TRACE {trace_t[0]:4d} hand=({p[0]:.4f},{p[1]:.4f},{p[2]:.4f}) "
+                        f"tgt=({float(term._pos_t[0, 0]):.4f},{float(term._pos_t[0, 1]):.4f},"
+                        f"{float(term._pos_t[0, 2]):.4f})",
+                        flush=True,
+                    )
+                    trace_t[0] += 1
 
         def teleport(local_pos):
             """Place the floating wrist at a scripted pose with zero velocity."""
@@ -145,23 +172,61 @@ def main():
                 flush=True,
             )
 
-            # Force-driven reach from the home pose across the desk to the hover
-            # point. A minimum-jerk profile gives a bell-shaped speed curve, and
-            # the fingers open for the travel then preshape near the end.
+            # Force-driven reach with a cubic Bezier: the hand rises above the
+            # desk, sweeps out sideways, then comes down into the hover. Both
+            # control points sit above the higher endpoint, so the curve really
+            # arcs up instead of hugging the straight line (which read as flat).
+            control_hz = 30.0
+            span = hover - home
+            perp = torch.stack([-span[:, 1], span[:, 0], torch.zeros_like(span[:, 0])], dim=1)
+            perp = perp / torch.clamp(torch.linalg.norm(perp, dim=1, keepdim=True), min=1e-6)
+            control = 0.5 * (home + hover) + args_cli.reach_arc * perp
             N = max(1, args_cli.reach_steps)
+            T = N / control_hz
+            handoff_speed = max(args_cli.handoff_speed, 0.0)
+            # The planar sweep settles at the hover, while the vertical profile
+            # keeps a small downward speed so the descent carries on from the
+            # travel instead of braking to a full stop above the cube.
+            dz = abs(float(hover[0, 2] - home[0, 2]))
+            z_slope = min(max(handoff_speed * T / max(dz, 1e-3), 0.0), 0.9)
+            lift = args_cli.reach_lift
+            hist = []
             for i in range(N):
                 u = (i + 1) / N
                 blend = min(max((u - 0.55) / 0.35, 0.0), 1.0)
                 blend = blend * blend * (3.0 - 2.0 * blend)
                 fingers = -1.0 + (args_cli.preshaper + 1.0) * blend
-                step(fingers, 1, target=home + (hover - home) * minjerk(u))
-            step(args_cli.preshaper, args_cli.settle_steps, target=hover)
-            # Smooth descent onto the grasp pose. The fingers settle around the
-            # cube instead of the wrist jumping onto it.
+                sh = hermite01(u, 0.0, 0.0)
+                target = (1.0 - sh) ** 2 * home + 2.0 * (1.0 - sh) * sh * control + sh**2 * hover
+                sz = hermite01(u, 0.0, z_slope)
+                bump = math.sin(math.pi * u) ** 2
+                target[:, 2] = home[:, 2] + (hover[:, 2] - home[:, 2]) * sz + lift * bump
+                swing = math.sin(math.pi * u)
+                step(
+                    fingers,
+                    1,
+                    target=target,
+                    roll=args_cli.reach_roll * swing,
+                    pitch=args_cli.reach_pitch * swing,
+                )
+                hist.append(hand_local().clone())
+            # Hand off from the hand's *actual* pose and *actual* speed: the soft
+            # wrist gains leave it a little behind the scripted hover, so starting
+            # the descent where the wrist really is (moving at the speed it really
+            # has) removes both the position snap and the sudden brake.
             N = max(1, args_cli.descend_steps)
+            arrive = hist[-1]
+            k = min(3, len(hist) - 1)
+            vec = base - arrive
+            dist = max(float(torch.linalg.norm(vec[0])), 1e-3)
+            vvec = (hist[-1] - hist[-1 - k])[0] / (k / control_hz)
+            v_along = float((vvec * (vec[0] / dist)).sum())
+            # Cubic Hermite slopes above 3 would make the path non-monotone.
+            descend_slope = min(max(v_along * (N / control_hz) / dist, 0.0), 2.6)
             for i in range(N):
                 u = (i + 1) / N
-                tgt = hover + (base - hover) * minjerk(u)
+                s = hermite01(u, descend_slope, 0.0)
+                tgt = arrive + (base - arrive) * s
                 if args_cli.descend_mode == "pose":
                     teleport(tgt)
                 step(args_cli.preshaper, 1, target=tgt, thumb=descend_thumb)
